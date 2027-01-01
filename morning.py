@@ -1,6 +1,6 @@
 """One durable shortlist per IST workday. No outbound prospect calls."""
 from datetime import timedelta
-import re, network
+import re, network, time
 from urllib.parse import urlsplit
 import integrations as api
 import job_sources
