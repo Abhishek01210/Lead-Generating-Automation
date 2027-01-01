@@ -1,0 +1,10 @@
+.env
+*.json
+*.csv
+*.xlsx
+*.pbf
+__pycache__/
+.venv/
+*.log
+*.tmp
+!example.csv

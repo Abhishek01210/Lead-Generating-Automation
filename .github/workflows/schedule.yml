@@ -1,0 +1,26 @@
+name: Trigger outreach
+on:
+  workflow_dispatch:
+  # Overnight backup paused. Restore the schedule below only in OVERNIGHT mode.
+  # schedule:
+    # Optional backup only. The ten-minute cron-job.org sync is the primary timer.
+    # - cron: "0,30 0-17 * * 2-5"
+    # - cron: "0 18 * * 2-5"
+    # - cron: "30 18 * * 1-4"
+    # - cron: "0,30 19-23 * * 1-4"
+permissions: {}
+concurrency:
+  group: fieldwork-timer
+  cancel-in-progress: false
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run due tasks on Render
+        env:
+          BASE: ${{ secrets.DASHBOARD_URL }}
+          KEY: ${{ secrets.CRON_KEY }}
+        run: |
+          test -n "$BASE" && test -n "$KEY" || exit 0
+          curl --proto '=https' --max-time 110 --fail --silent --show-error --request POST --header "Authorization: Bearer $KEY" "${BASE%/}/api/run/tick"

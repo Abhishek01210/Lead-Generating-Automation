@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: fieldwork-outreach
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: CRON_KEY
+        generateValue: true
+      - key: SCHEDULE_MODE
+        value: MORNING
+      - key: LIVE_SEND
+        value: "NO"
+      - key: EMAIL_ENABLED
+        value: "NO"
+      - key: GOOGLE_CREDENTIALS
+        sync: false
+      - key: STATE_ID
+        sync: false
+      - key: SHEET_ID
+        sync: false
+      - key: XLSX_ID
+        sync: false
